@@ -1,0 +1,26 @@
+{
+  "name": "PORSENI MA Kabupaten Bondowoso 2027",
+  "short_name": "PORSENI MA 2027",
+  "description": "Portal resmi Pekan Olahraga dan Seni Madrasah Aliyah Kabupaten Bondowoso 2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#033629",
+  "theme_color": "#033629",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/b01feygr/image/upload/c_pad,w_192,h_192,b_white/v1796430202/Logo_PORSENI_Bondowoso_2027.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://res.cloudinary.com/b01feygr/image/upload/c_pad,w_512,h_512,b_white/v1796430202/Logo_PORSENI_Bondowoso_2027.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
