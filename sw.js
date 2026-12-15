@@ -1,53 +1,62 @@
-// Service worker PORSENI MA 2027: situs tetap bisa dibuka saat sinyal lemah/putus.
-// Halaman diambil dari internet dulu; jika gagal, dipakai salinan terakhir.
-// Data Supabase & unggahan Cloudinary TIDAK pernah disimpan di cache.
-const CACHE = 'porseni-2027-v1';
-const CDN_HOSTS = ['cdn.tailwindcss.com', 'unpkg.com', 'cdn.jsdelivr.net', 'cdn.sheetjs.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'res.cloudinary.com'];
+/* Service Worker Portal PORSENI MA Bondowoso 2027
+   Tujuan: halaman tetap bisa dibuka saat sinyal lemah.
+   Aturan: selalu ambil versi terbaru dari jaringan; cache hanya sebagai cadangan. */
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./'])).catch(() => {}));
-  self.skipWaiting();
+const CACHE_NAME = 'porseni-ma-2027-v1';
+const OFFLINE_URL = './index.html';
+const PRECACHE = ['./index.html', './manifest.webmanifest'];
+
+self.addEventListener('install', (event) => {
+    self.skipWaiting();
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then((cache) => cache.addAll(PRECACHE).catch(() => undefined))
+    );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (event) => {
+    event.waitUntil((async () => {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+        await self.clients.claim();
+    })());
 });
 
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+self.addEventListener('fetch', (event) => {
+    const request = event.request;
+    if (request.method !== 'GET') return;
 
-  // Jangan sentuh API data
-  if (url.hostname.endsWith('supabase.co') || url.hostname === 'api.cloudinary.com' || url.hostname === 'api.qrserver.com') return;
+    const url = new URL(request.url);
+    // Hanya file milik portal ini. Supabase, font, dan CDN tidak disentuh.
+    if (url.origin !== self.location.origin) return;
 
-  // Halaman situs: network-first, cadangan cache
-  if (req.mode === 'navigate' || (url.origin === self.location.origin)) {
-    e.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req.mode === 'navigate' ? './' : req, copy));
-        }
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match('./')))
-    );
-    return;
-  }
+    // Halaman: coba jaringan dulu, pakai cache bila offline.
+    if (request.mode === 'navigate') {
+        event.respondWith((async () => {
+            try {
+                const fresh = await fetch(request);
+                const cache = await caches.open(CACHE_NAME);
+                cache.put(OFFLINE_URL, fresh.clone());
+                return fresh;
+            } catch (err) {
+                const cache = await caches.open(CACHE_NAME);
+                const cached = await cache.match(OFFLINE_URL);
+                return cached || Response.error();
+            }
+        })());
+        return;
+    }
 
-  // Library CDN & gambar: pakai cache, perbarui di belakang layar
-  if (CDN_HOSTS.includes(url.hostname)) {
-    e.respondWith(
-      caches.open(CACHE).then((c) => c.match(req).then((cached) => {
-        const network = fetch(req).then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone());
-          return res;
-        }).catch(() => cached);
-        return cached || network;
-      }))
-    );
-  }
+    // Berkas statis lain: pakai cache dulu, perbarui di latar belakang.
+    event.respondWith((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(request);
+        const network = fetch(request).then((response) => {
+            if (response && response.ok) cache.put(request, response.clone());
+            return response;
+        }).catch(() => null);
+        if (cached) return cached;
+        const fresh = await network;
+        return fresh || Response.error();
+    })());
 });
