@@ -88,23 +88,12 @@ create policy "operator_delete_peserta_belum_verifikasi"
     );
 
 -- ---------------------------------------------------------------------
--- 4. Kuota peserta per cabang (opsional, siap dipakai).
---    Isi kuota = jumlah maksimal peserta per cabang (NULL = tanpa batas).
+-- 4. (Dihapus) Kuota per cabang lama tidak dipakai lagi.
+--    Kuota sekarang per nomor & gender pada tabel kuota_lomba (bagian 9).
+--    Tabel kuota_cabang lama (bila ada) dibiarkan apa adanya; jangan
+--    dipakai oleh portal maupun trigger.
 -- ---------------------------------------------------------------------
-create table if not exists public.kuota_cabang (
-    cabang_id text primary key,
-    kuota integer check (kuota is null or kuota >= 0),
-    updated_at timestamptz default now()
-);
-alter table public.kuota_cabang enable row level security;
-drop policy if exists "kuota_cabang_baca_semua" on public.kuota_cabang;
-create policy "kuota_cabang_baca_semua" on public.kuota_cabang
-    for select using (true);
-drop policy if exists "kuota_cabang_admin_kelola" on public.kuota_cabang;
-create policy "kuota_cabang_admin_kelola" on public.kuota_cabang
-    for all to authenticated
-    using (exists (select 1 from public.madrasah_profiles p where p.id = auth.uid() and p.role = 'admin'))
-    with check (exists (select 1 from public.madrasah_profiles p where p.id = auth.uid() and p.role = 'admin'));
+
 
 -- ---------------------------------------------------------------------
 -- 5. Penyimpanan berkas sensitif (berkas peserta A-G dan Surat Tugas B-2).
@@ -406,3 +395,81 @@ select
     count(*) filter (where unit = 'tim') as kuota_tim,
     count(*) filter (where jenis_kelamin = 'Semua') as kuota_bersama
 from public.kuota_lomba;
+
+-- ---------------------------------------------------------------------
+-- 11. Privasi profil madrasah: batasi akses anon agar kontak pribadi
+--     (kepala, operator, WhatsApp, email, berkas) tidak terbaca publik.
+--     Hanya kolom aman (id, nsm, nama_madrasah, kecamatan, role) yang
+--     boleh dibaca oleh anon. Pengguna terautentikasi tetap bisa membaca
+--     profilnya sendiri; admin tetap bisa membaca semua.
+-- ---------------------------------------------------------------------
+revoke select (npsn, alamat, nama_kepala, nama_operator, no_wa, email, keabsahan_url, keabsahan_name, updated_at)
+    on public.madrasah_profiles from anon;
+
+grant select (id, nsm, nama_madrasah, kecamatan, role)
+    on public.madrasah_profiles to anon;
+
+-- Aktifkan RLS (bila belum) dan kebijakan akses.
+alter table public.madrasah_profiles enable row level security;
+
+drop policy if exists "madrasah_profiles_anon_baca_terbatas" on public.madrasah_profiles;
+create policy "madrasah_profiles_anon_baca_terbatas"
+    on public.madrasah_profiles for select to anon
+    using (true);
+
+drop policy if exists "madrasah_profiles_auth_baca" on public.madrasah_profiles;
+create policy "madrasah_profiles_auth_baca"
+    on public.madrasah_profiles for select to authenticated
+    using (id = auth.uid() or exists (select 1 from public.madrasah_profiles p where p.id = auth.uid() and p.role = 'admin'));
+
+drop policy if exists "madrasah_profiles_auth_ubah_milik" on public.madrasah_profiles;
+create policy "madrasah_profiles_auth_ubah_milik"
+    on public.madrasah_profiles for update to authenticated
+    using (id = auth.uid() or exists (select 1 from public.madrasah_profiles p where p.id = auth.uid() and p.role = 'admin'))
+    with check (id = auth.uid() or exists (select 1 from public.madrasah_profiles p where p.id = auth.uid() and p.role = 'admin'));
+
+drop policy if exists "madrasah_profiles_auth_tambah_milik" on public.madrasah_profiles;
+create policy "madrasah_profiles_auth_tambah_milik"
+    on public.madrasah_profiles for insert to authenticated
+    with check (id = auth.uid());
+
+drop policy if exists "madrasah_profiles_admin_hapus" on public.madrasah_profiles;
+create policy "madrasah_profiles_admin_hapus"
+    on public.madrasah_profiles for delete to authenticated
+    using (exists (select 1 from public.madrasah_profiles p where p.id = auth.uid() and p.role = 'admin'));
+
+-- Lookup email dari NSM untuk login / lupa kata sandi (tanpa membuka
+-- tabel penuh). Aman dipanggil oleh anon.
+create or replace function public.get_email_by_nsm(p_nsm text)
+returns text
+language sql
+security definer
+set search_path = public
+as $$
+    select email from public.madrasah_profiles where nsm = p_nsm limit 1;
+$$;
+
+grant execute on function public.get_email_by_nsm(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- 12. Ringkasan kuota global (tidak terbatas RLS peserta).
+--     Portal memakai fungsi ini agar angka terisi benar untuk operator.
+-- ---------------------------------------------------------------------
+create or replace function public.kuota_peserta_ringkas()
+returns table (
+    id uuid,
+    madrasah_id uuid,
+    cabang_id text,
+    jenis_kelamin text,
+    nomor_lomba jsonb
+)
+language sql
+security definer
+set search_path = public
+as $$
+    select p.id, p.madrasah_id, p.cabang_id, p.jenis_kelamin,
+           to_jsonb(p.nomor_lomba) as nomor_lomba
+    from public.peserta p;
+$$;
+
+grant execute on function public.kuota_peserta_ringkas() to authenticated;
