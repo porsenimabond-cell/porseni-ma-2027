@@ -1,4 +1,6 @@
 name: Sync Portal
+permissions:
+  contents: write
 on:
   workflow_dispatch:
   push:
