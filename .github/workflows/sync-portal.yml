@@ -1,0 +1,46 @@
+name: Sinkronkan portal
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-portal.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh berkas portal
+        run: |
+          set -euo pipefail
+          BASE="https://plain-rivers-tickle.loca.lt"
+          H=(-A "Mozilla/5.0" -H "bypass-tunnel-reminder: 1")
+          for f in index.html sw.js manifest.webmanifest sql-kuota-per-nomor.sql sql-cek-kuota.sql sql-perbaikan-2027.sql sql-bagian-7-9.sql sql-kuota-4.sql; do
+            curl -fsSL --retry 3 --retry-delay 3 "${H[@]}" "$BASE/$f" -o "$f"
+          done
+          sha256sum -c <<'EOF'
+          78ec6be54dddd07875db9c0408693bdb2280e1de2178b0ebd19d9fe980b71126  index.html
+          3abd949391107ec05e49cf451771396327f7755782e55660a956af1666d0fc51  sw.js
+          134a9cd8b2599c352d96efa787c3fe0d9fad2f0d2e3a6ce8b7de06b6955ad890  manifest.webmanifest
+          313cb7857e3b6ab76da9c38c59ceb41f3ad17cc3639a365d03749c6329fe93bc  sql-kuota-per-nomor.sql
+          4b4f1a015c3293eac0cac942e8dc243dfc00c791bb3dfa0f4778edf2d05a24fd  sql-cek-kuota.sql
+          229866a73fcc127a2d3fb31eee6a674e4543954d4309931ea156410cb1dd1979  sql-perbaikan-2027.sql
+          29d816087421cbea33bf7af97026331e5608b9ab4c7603f5f8fbcb3577267565  sql-bagian-7-9.sql
+          29579c2501908573bf754a9d6ede0b861c68c84d505c4fc0cd759665e9a6650a  sql-kuota-4.sql
+          EOF
+      - name: Commit dan push
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "cloud@freebuff.local"
+          git add index.html sw.js manifest.webmanifest sql-kuota-per-nomor.sql sql-cek-kuota.sql sql-perbaikan-2027.sql sql-bagian-7-9.sql sql-kuota-4.sql
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan berkas."
+            exit 0
+          fi
+          git commit -m "Atur kuota per nomor dan gender, Ganda 4 pasang per gender"
+          git push
