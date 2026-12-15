@@ -1,0 +1,30 @@
+name: Sync Portal
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-portal.yml'
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download updated files
+        env:
+          TUNNEL: https://easy-pans-move.loca.lt
+        run: |
+          set -e
+          mkdir -p supabase/functions/kirim-notifikasi
+          for f in index.html sw.js sql-perbaikan-2027.sql sql-tes-trigger-kuota.sql; do
+            curl -fsSL -H 'Bypass-Tunnel-Reminder: true' "$TUNNEL/$f" -o "$f"
+          done
+          curl -fsSL -H 'Bypass-Tunnel-Reminder: true' "$TUNNEL/supabase/functions/kirim-notifikasi/index.ts" -o supabase/functions/kirim-notifikasi/index.ts
+          if [ -f sql-kuota-4.sql ]; then git rm -f sql-kuota-4.sql; fi
+      - name: Commit and push
+        run: |
+          git config user.name "Freebuff"
+          git config user.email "cloud@freebuff.local"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Bereskan kekurangan audit: perbaiki portal, SQL, PWA, Edge Function"
+          git push
