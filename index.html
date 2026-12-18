@@ -30,11 +30,11 @@
     <!-- Inline CSS Terpadu & Terstandarisasi -->
     <style id="porseni-unified-styles">
         :root {
-            --radius-card-sm: 12px;
-            --radius-card-md: 16px;
-            --radius-card-lg: 20px;
-            --border-card-subtle: 1px solid rgba(11, 70, 43, 0.12);
-            --shadow-card-std: 0 12px 32px -10px rgba(6, 40, 24, 0.10), 0 3px 8px -2px rgba(6, 40, 24, 0.05);
+            --radius-card-sm: 14px;
+            --radius-card-md: 18px;
+            --radius-card-lg: 22px;
+            --border-card-subtle: 1px solid rgba(11, 70, 43, 0.14);
+            --shadow-card-std: 0 10px 28px -8px rgba(6, 40, 24, 0.08), 0 2px 6px -1px rgba(6, 40, 24, 0.04);
             --color-ink-primary: #0f172a;
             --color-ink-muted: #536b62;
             --color-kemenag-deep: #062818;
@@ -44,12 +44,8 @@
         body {
             font-family: 'DM Sans', sans-serif;
             font-size: 15px;
-            line-height: 1.65;
+            line-height: 1.6;
             color: var(--color-ink-primary);
-            font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
             background-color: #f2f7f4;
             background-image:
                 linear-gradient(180deg, rgba(242, 247, 244, 0.90) 0%, rgba(247, 250, 248, 0.93) 50%, rgba(242, 247, 244, 0.92) 100%),
@@ -68,10 +64,6 @@
         .font-editorial { font-family: 'Plus Jakarta Sans', sans-serif; }
         .font-royal { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 0.02em; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
-
-        /* Selection & scroll premium */
-        ::selection { background: rgba(245, 158, 11, 0.35); color: #021a14; }
-        html { scroll-behavior: smooth; }
 
         /* Print Styling untuk Kartu Peserta & Piagam */
         @media print {
@@ -333,71 +325,27 @@
             font-size: 0.8125rem;
         }
 
-        /* Form Inputs Clean & Modern — tampilan premium */
+        /* Form Inputs Clean & Modern */
         input[type="text"],
         input[type="email"],
         input[type="password"],
         input[type="tel"],
         input[type="date"],
         input[type="number"],
-        input[type="search"],
-        input[type="url"],
         select,
         textarea {
             background-color: #f8fafc;
             border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
+            border-radius: var(--radius-card-sm);
             color: var(--color-ink-primary);
-            font-size: 0.9375rem;
-            font-weight: 500;
-            line-height: 1.4;
-            padding: 0.625rem 0.875rem;
-            min-height: 2.5rem;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-        }
-        input::placeholder, textarea::placeholder, select::placeholder {
-            color: #94a3b8;
-            font-weight: 400;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
         }
         input:focus, select:focus, textarea:focus {
             outline: none;
             background-color: #ffffff;
-            border-color: #059669;
-            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12), inset 0 1px 2px rgba(15, 23, 42, 0.02);
-        }
-        textarea {
-            min-height: 6rem;
-            resize: vertical;
-        }
-        select {
-            padding-right: 2.25rem;
-            cursor: pointer;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0.75rem center;
-            background-size: 1rem;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-        }
-        /* Label formulir: konsisten & premium */
-        label {
-            font-weight: 600;
-            font-size: 0.8125rem;
-            letter-spacing: 0.01em;
-            color: #334155;
-        }
-        /* Kelompok input dengan ikon/aksen */
-        .input-group { position: relative; }
-        .input-group input { padding-left: 2.5rem; }
-        .input-group .input-icon {
-            position: absolute;
-            left: 0.875rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #64748b;
-            pointer-events: none;
+            border-color: #056e53;
+            box-shadow: 0 0 0 3.5px rgba(5, 150, 105, 0.15);
         }
 
         /* Checkbox & Radio */
@@ -2200,10 +2148,6 @@
                         <i data-lucide="user-cog" class="w-4 h-4 text-gold-400"></i>
                         <span>7. Akun Koordinator</span>
                     </button>
-                    <button onclick="switchAdminSubTab('akun_admin')" id="admin-subtab-akun_admin" class="pill-tab-inactive rounded-xl px-4 py-2.5 text-xs font-bold transition flex items-center gap-1.5">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
-                        <span>10. Akun Admin / Panitia</span>
-                    </button>
                     <button onclick="switchAdminSubTab('operasional_admin')" id="admin-subtab-operasional_admin" class="pill-tab-inactive rounded-xl px-4 py-2.5 text-xs font-bold transition flex items-center gap-1.5">
                         <i data-lucide="list-tree" class="w-4 h-4 text-gold-400"></i>
                         <span>8. Bagan, Protes & SK Juara</span>
@@ -2587,75 +2531,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="admin-coordinator-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUB-VIEW ADMIN 10: AKUN ADMIN / PANITIA -->
-            <div id="admin-panel-akun_admin" class="hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Form Tambah Akun Admin -->
-                    <div class="lg:col-span-5 glass-luxury-card rounded-3xl p-6 luxury-gold-border">
-                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
-                            <div class="w-11 h-11 rounded-2xl bg-kemenag-950 text-gold-400 flex items-center justify-center">
-                                <i data-lucide="shield-plus" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-base font-extrabold text-slate-900">Tambah Akun Admin / Panitia</h3>
-                                <p class="text-xs text-slate-500">Buat akun panitia baru yang memiliki akses penuh ke panel admin.</p>
-                            </div>
-                        </div>
-
-                        <form onsubmit="handleCreateAdminAccount(event)" class="space-y-3.5">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Admin / Panitia *</label>
-                                <input type="text" id="adminacc-nama" required placeholder="Contoh: Panitia PORSENI MA" class="w-full px-3.5 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Email Login *</label>
-                                <input type="email" id="adminacc-email" required autocomplete="email" placeholder="admin@porseni.id" class="w-full px-3.5 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">No. HP / WhatsApp</label>
-                                <input type="tel" id="adminacc-wa" autocomplete="tel" inputmode="tel" placeholder="081234567890" class="w-full px-3.5 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Awal *</label>
-                                <div class="relative">
-                                    <input type="password" id="adminacc-password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" class="w-full px-3.5 py-2 pr-11 text-sm">
-                                    <button type="button" onclick="togglePasswordVisibility('adminacc-password', this)" aria-label="Tampilkan atau sembunyikan kata sandi" title="Tampilkan sandi" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-kemenag-700 transition">
-                                        <i data-lucide="eye" class="w-4 h-4"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <button type="submit" id="btn-submit-adminacc" class="btn-gold rounded-xl w-full py-3 font-extrabold text-sm flex items-center justify-center gap-2">
-                                <i data-lucide="shield-plus" class="w-4 h-4"></i>
-                                <span>Buat Akun Admin / Panitia</span>
-                            </button>
-                        </form>
-                    </div>
-
-                    <!-- Tabel Daftar Akun Admin -->
-                    <div class="lg:col-span-7 glass-luxury-card rounded-3xl border border-slate-200 overflow-hidden">
-                        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                            <div>
-                                <h3 class="text-base font-extrabold text-slate-900">Daftar Akun Admin / Panitia</h3>
-                                <p class="text-xs text-slate-500">Akun ini login melalui menu Portal Admin menggunakan Email & Sandi.</p>
-                            </div>
-                            <span id="admin-acc-counter" class="px-3 py-1 rounded-full bg-kemenag-50 text-kemenag-800 border border-kemenag-200 text-xs font-bold">0 Akun</span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="responsive-table w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
-                                        <th class="py-3.5 px-4">Admin / Panitia</th>
-                                        <th class="py-3.5 px-4">Email & WA</th>
-                                        <th class="py-3.5 px-4 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-acc-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
                             </table>
                         </div>
                     </div>
@@ -6277,7 +6152,7 @@
         }
 
         function switchAdminSubTab(tab) {
-            const tabs = ['verifikasi', 'penilaian', 'kartu', 'jadwal_admin', 'kontingen_admin', 'pengaturan', 'koordinator_admin', 'akun_admin', 'operasional_admin', 'kuota_admin'];
+            const tabs = ['verifikasi', 'penilaian', 'kartu', 'jadwal_admin', 'kontingen_admin', 'pengaturan', 'koordinator_admin', 'operasional_admin', 'kuota_admin'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`admin-subtab-${t}`);
                 const panel = document.getElementById(`admin-panel-${t}`);
@@ -6299,9 +6174,6 @@
             if (tab === 'koordinator_admin') {
                 populateCoordinatorCabangSelect();
                 renderAdminCoordinatorsTable();
-            }
-            if (tab === 'akun_admin') {
-                renderAdminAccountsTable();
             }
             if (tab === 'operasional_admin') {
                 initAdminOperasionalPanel();
@@ -6558,9 +6430,8 @@
                                 : `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Belum Unggah</span>`
                             }
                         </td>
-                        <td data-label="Kontak" class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                            ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1">WhatsApp</a>` : ''}
-                            <button type="button" onclick="resetPasswordForUser('${(m.email||'').replace(/'/g, "\\'")}', '${(m.nama_madrasah||'').replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full bg-slate-700 text-white text-xs font-bold inline-flex items-center gap-1">Reset Sandi</button>
+                        <td data-label="Kontak" class="py-3.5 px-4 text-right whitespace-nowrap">
+                            ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1">WhatsApp</a>` : '-'}
                         </td>
                     </tr>
                 `;
@@ -9316,6 +9187,8 @@
                 const password = document.getElementById('coord-password').value;
                 if (!/^(\+62|62|0)8\d{7,12}$/.test(noWa)) throw new Error('Nomor WhatsApp tidak valid. Gunakan format 08xxxxxxxxxx atau 628xxxxxxxxxx.');
                 if (password.length < 8) throw new Error('Kata sandi koordinator minimal 8 karakter.');
+                const uniqueSuffix = String(Date.now()).slice(-6) + String(Math.floor(10 + Math.random() * 89));
+
                 // Pakai klien Supabase sementara (tanpa simpan sesi) agar sesi Admin yang sedang aktif tidak tertimpa.
                 const tempClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
                     auth: {
@@ -9338,8 +9211,8 @@
 
                 const coordProfile = {
                     id: authData.user.id,
-                    nsm: null,
-                    npsn: null,
+                    nsm: '99' + uniqueSuffix.slice(0, 10),
+                    npsn: uniqueSuffix.slice(0, 8),
                     nama_madrasah: `Official ${branch.nama}`,
                     kecamatan: 'Bondowoso',
                     alamat: 'Sekretariat PORSENI MA Kab. Bondowoso',
@@ -9415,10 +9288,7 @@
                         <p class="font-semibold text-slate-800">${escapeHtml(c.email)}</p>
                         <p class="text-slate-500 font-mono">${escapeHtml(c.no_wa || '-')}</p>
                     </td>
-                    <td data-label="Aksi" class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                        <button type="button" onclick="resetPasswordForUser('${(c.email||'').replace(/'/g, "\\'")}', '${safeName}')" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Reset Sandi
-                        </button>
+                    <td data-label="Aksi" class="py-3.5 px-4 text-right whitespace-nowrap">
                         <button type="button" onclick="deleteCoordinator('${c.id}', '${safeName}')" class="btn-danger rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
                         </button>
@@ -9449,189 +9319,6 @@
                 showToast(`Akun koordinator "${labelName}" berhasil dihapus.`, 'success');
             } catch (err) {
                 showToast(err.message, 'error');
-            }
-        }
-
-        // ---------- MANAJEMEN AKUN ADMIN / PANITIA ----------
-        let adminsList = [];
-
-        async function renderAdminAccountsTable() {
-            const tbody = document.getElementById('admin-acc-tbody');
-            const counter = document.getElementById('admin-acc-counter');
-            if (!tbody || !supabaseClient) return;
-
-            const { data, error } = await supabaseClient
-                .from('madrasah_profiles')
-                .select('*')
-                .eq('role', 'admin')
-                .order('nama_kepala', { ascending: true });
-
-            adminsList = error ? [] : (data || []);
-            if (counter) counter.textContent = `${adminsList.length} Akun`;
-            if (adminsList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-10 text-center text-slate-500">Belum ada akun Admin / Panitia.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = adminsList.map(a => {
-                const displayName = a.nama_operator || a.nama_kepala || a.email || 'Admin';
-                const safeName = displayName.replace(/'/g, "\\'");
-                const safeEmail = (a.email || '').replace(/'/g, "\\'");
-                return `
-                <tr class="hover:bg-slate-50/80 transition">
-                    <td data-label="Admin / Panitia" class="py-3.5 px-4">
-                        <p class="font-bold text-slate-900">${escapeHtml(displayName)}</p>
-                        <p class="text-xs text-slate-500">${escapeHtml(a.nama_madrasah || 'Panitia PORSENI MA')}</p>
-                    </td>
-                    <td data-label="Email & WA" class="py-3.5 px-4">
-                        <p class="text-xs text-slate-700 font-mono">${escapeHtml(a.email || '-')}</p>
-                        <p class="text-xs text-slate-500">${escapeHtml(a.no_wa || '-')}</p>
-                    </td>
-                    <td data-label="Aksi" class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                        <button type="button" onclick="editAdminAccount('${a.id}')" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
-                        </button>
-                        <button type="button" onclick="resetPasswordForUser('${safeEmail}', '${safeName}')" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Reset Sandi
-                        </button>
-                        <button type="button" onclick="deleteAdminAccount('${a.id}', '${safeName}')" class="btn-danger rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
-                        </button>
-                    </td>
-                </tr>
-            `;}).join('');
-            lucide.createIcons();
-        }
-
-        async function handleCreateAdminAccount(e) {
-            e.preventDefault();
-            if (!checkConfig()) return;
-            if (!currentProfile || currentProfile.role !== 'admin') {
-                showToast('Hanya akun Admin yang dapat membuat akun admin baru.', 'error');
-                return;
-            }
-            const btn = document.getElementById('btn-submit-adminacc');
-            const origHtml = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span>Membuat Akun Admin...</span>';
-            try {
-                const nama = document.getElementById('adminacc-nama').value.trim();
-                const email = document.getElementById('adminacc-email').value.trim().toLowerCase();
-                const noWaRaw = document.getElementById('adminacc-wa').value.trim();
-                const password = document.getElementById('adminacc-password').value;
-                const noWa = noWaRaw ? noWaRaw.replace(/[\s\-().]/g, '') : '';
-                if (noWa && !/^(\+62|62|0)8\d{7,12}$/.test(noWa)) throw new Error('Nomor WhatsApp tidak valid.');
-                if (password.length < 8) throw new Error('Kata sandi minimal 8 karakter.');
-
-                const tempClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-                    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'sb-adminacc-temp-' + Date.now() }
-                });
-                const { data: authData, error: authError } = await tempClient.auth.signUp({ email, password });
-                if (authError) throw new Error(authError.message || 'Gagal membuat akun autentikasi admin.');
-                if (!authData?.user) throw new Error('Gagal membuat akun autentikasi admin.');
-                if (Array.isArray(authData.user.identities) && authData.user.identities.length === 0) {
-                    throw new Error(`Email ${email} sudah terdaftar. Gunakan email lain.`);
-                }
-
-                const suffix = String(Date.now()).slice(-6);
-                const profile = {
-                    id: authData.user.id,
-                    nsm: null,
-                    npsn: null,
-                    nama_madrasah: 'Panitia PORSENI MA Kab. Bondowoso',
-                    kecamatan: 'Bondowoso',
-                    alamat: 'Sekretariat PORSENI MA Kab. Bondowoso',
-                    nama_kepala: nama,
-                    nama_operator: nama,
-                    no_wa: noWa || null,
-                    email,
-                    role: 'admin'
-                };
-                const { data: inserted, error: profError } = await supabaseClient
-                    .from('madrasah_profiles')
-                    .insert([profile])
-                    .select();
-                if (profError) throw profError;
-                if (!inserted || inserted.length === 0) {
-                    throw new Error('Penyimpanan profil admin ditolak kebijakan RLS Supabase.');
-                }
-
-                e.target.reset();
-                await renderAdminAccountsTable();
-                showToast(`Akun Admin ${nama} (${email}) berhasil dibuat.`, 'success');
-            } catch (err) {
-                showToast(err.message || 'Gagal membuat akun admin.', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = origHtml;
-                lucide.createIcons();
-            }
-        }
-
-        async function editAdminAccount(adminId) {
-            const acc = adminsList.find(a => a.id === adminId);
-            if (!acc) return;
-            const nama = prompt('Nama Admin / Panitia:', acc.nama_operator || acc.nama_kepala || '');
-            if (nama === null) return;
-            const email = prompt('Email Login:', acc.email || '');
-            if (email === null) return;
-            const wa = prompt('No. HP / WhatsApp:', acc.no_wa || '');
-            if (wa === null) return;
-            const cleanWa = wa.trim() ? wa.trim().replace(/[\s\-().]/g, '') : '';
-            if (cleanWa && !/^(\+62|62|0)8\d{7,12}$/.test(cleanWa)) {
-                showToast('Nomor WhatsApp tidak valid.', 'error');
-                return;
-            }
-            try {
-                const { error } = await supabaseClient
-                    .from('madrasah_profiles')
-                    .update({
-                        nama_kepala: nama.trim(),
-                        nama_operator: nama.trim(),
-                        email: email.trim().toLowerCase(),
-                        no_wa: cleanWa || null
-                    })
-                    .eq('id', adminId)
-                    .eq('role', 'admin');
-                if (error) throw error;
-                await renderAdminAccountsTable();
-                showToast('Data akun admin berhasil diperbarui.', 'success');
-            } catch (err) {
-                showToast(err.message || 'Gagal memperbarui akun admin.', 'error');
-            }
-        }
-
-        async function deleteAdminAccount(adminId, labelName) {
-            if (!supabaseClient) return;
-            if (adminId === currentProfile?.id) {
-                showToast('Anda tidak dapat menghapus akun admin yang sedang digunakan.', 'error');
-                return;
-            }
-            if (!confirm(`Hapus akun admin "${labelName}" dari sistem?`)) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from('madrasah_profiles')
-                    .delete()
-                    .eq('id', adminId)
-                    .eq('role', 'admin')
-                    .select();
-                if (error) throw new Error('Gagal menghapus admin: ' + error.message);
-                if (!data || data.length === 0) throw new Error('Penghapusan ditolak oleh kebijakan RLS Supabase.');
-                await renderAdminAccountsTable();
-                showToast(`Akun admin "${labelName}" berhasil dihapus.`, 'success');
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
-        }
-
-        async function resetPasswordForUser(email, labelName) {
-            if (!email) { showToast('Email pengguna tidak tersedia.', 'error'); return; }
-            if (!confirm(`Kirim tautan reset kata sandi ke ${email}?`)) return;
-            try {
-                const client = getSupabaseClient ? getSupabaseClient() : supabaseClient;
-                await client.auth.resetPasswordForEmail(email, { redirectTo: getPorseniBaseUrl() });
-                showToast(`Tautan reset kata sandi telah dikirim ke ${email}.`, 'success');
-            } catch (err) {
-                showToast('Gagal mengirim tautan: ' + (err.message || 'coba lagi nanti.'), 'error');
             }
         }
 
