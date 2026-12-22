@@ -1,12 +1,14 @@
 /* Service Worker Portal PORSENI MA Bondowoso 2027
    Tujuan: halaman tetap bisa dibuka saat sinyal lemah.
-   Aturan: selalu ambil versi terbaru dari jaringan; cache hanya sebagai cadangan. */
+   Aturan: selalu ambil versi terbaru dari jaringan; cache hanya sebagai cadangan.
+   PENTING: naikkan CACHE_NAME setiap rilis agar cache lama dibuang. */
 
-const CACHE_NAME = 'porseni-ma-2027-v2';
+const CACHE_NAME = 'porseni-ma-2027-v15';
 const OFFLINE_URL = './index.html';
 const PRECACHE = [
     './index.html',
     './manifest.webmanifest',
+    './favicon.png',
     'https://res.cloudinary.com/b01feygr/image/upload/c_pad,w_192,h_192,b_white/v1796430202/Logo_PORSENI_Bondowoso_2027.png',
     'https://res.cloudinary.com/b01feygr/image/upload/c_pad,w_512,h_512,b_white/v1796430202/Logo_PORSENI_Bondowoso_2027.png'
 ];
