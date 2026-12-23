@@ -3,7 +3,7 @@
    Aturan: selalu ambil versi terbaru dari jaringan; cache hanya sebagai cadangan.
    PENTING: naikkan CACHE_NAME setiap rilis agar cache lama dibuang. */
 
-const CACHE_NAME = 'porseni-ma-2027-v21';
+const CACHE_NAME = 'porseni-ma-2027-v24';
 const OFFLINE_URL = './index.html';
 const PRECACHE = [
     './index.html',
